@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selesaikan Pembayaran - samantha.store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #121214;
+            color: #ffffff;
+            padding-bottom: 0; /* Diubah agar pas dengan footer */
+            overflow-x: hidden;
+        }
+
+        nav {
+            background-color: #1a1a1e;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #29292e;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .menu-toggle {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 22px;
+            height: 18px;
+            cursor: pointer;
+            z-index: 102;
+        }
+
+        .menu-toggle span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle:hover span {
+            background-color: #00e676;
+        }
+
+        nav .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00e676;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 280px;
+            height: 100vh;
+            background-color: #1a1a1e;
+            border-right: 2px solid #29292e;
+            z-index: 105;
+            padding: 30px 20px;
+            transition: left 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-brand {
+            font-size: 20px;
+            font-weight: bold;
+            color: #00e676;
+        }
+
+        .close-btn {
+            font-size: 24px;
+            cursor: pointer;
+            color: #b3b3b3;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover {
+            color: #ff3d00;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .sidebar-menu li a {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 12px 15px;
+            border-radius: 8px;
+            background-color: #25252b;
+            border: 1px solid #3e3e46;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-menu li a:hover {
+            background-color: rgba(0, 230, 118, 0.08);
+            border-color: #00e676;
+            color: #00e676;
+            padding-left: 20px;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(3px);
+            z-index: 104;
+            display: none;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background-color: #1a1a1e;
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid #29292e;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .invoice-title {
+            font-size: 14px;
+            color: #b3b3b3;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .invoice-id {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 5px;
+            color: #fff;
+        }
+
+        .timer-box {
+            background-color: rgba(255, 61, 0, 0.1);
+            border: 1px solid #ff3d00;
+            color: #ff3d00;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .qr-container {
+            background-color: #ffffff;
+            padding: 15px;
+            border-radius: 12px;
+            display: inline-block;
+            margin: 15px 0;
+        }
+
+        .qr-container img {
+            width: 220px;
+            height: 220px;
+            display: block;
+        }
+
+        .price-box {
+            background-color: #29292e;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 24px;
+            font-weight: bold;
+            color: #00e676;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-box span {
+            font-size: 14px;
+            color: #b3b3b3;
+            font-weight: normal;
+        }
+
+        .detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .detail-table tr {
+            border-bottom: 1px solid #29292e;
+        }
+
+        .detail-table td {
+            padding: 12px 0;
+            font-size: 14px;
+        }
+
+        .detail-table td:last-child {
+            text-align: right;
+            font-weight: bold;
+        }
+
+        .text-muted {
+            color: #b3b3b3;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: 0.2s;
+            margin-top: 10px;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .btn-success {
+            background-color: #00e676;
+            color: #000;
+        }
+
+        .btn-success:hover {
+            background-color: #00c853;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #b3b3b3;
+            border: 1px solid #29292e;
+        }
+
+        .btn-outline:hover {
+            background-color: #29292e;
+            color: #fff;
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background-color: #1e293b;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 320px;
+            max-width: 420px;
+            border-left: 5px solid #00e676;
+            transform: translateX(120%);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* --- STYLING UTK KONTAK-FOOTER (DI-SINKRONKAN) --- */
+        footer#kontak-footer {
+            background-color: #1a1a1e;
+            border-top: 2px solid #29292e;
+            margin-top: 50px;
+            padding: 40px 20px;
+            text-align: left;
+        }
+
+        .footer-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .footer-brand {
+            flex: 1 1 300px;
+        }
+
+        .footer-brand .brand-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00e676;
+            margin-bottom: 12px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: #b3b3b3;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            flex: 1 1 150px;
+        }
+
+        .footer-links h3 {
+            font-size: 16px;
+            color: #ffffff;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links ul li a {
+            color: #b3b3b3;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-links ul li a:hover {
+            color: #00e676;
+        }
+
+        .footer-social {
+            flex: 1 1 180px;
+        }
+
+        .footer-social h3 {
+            font-size: 16px;
+            color: #ffffff;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .social-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-social {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #29292e;
+            border: 1px solid #3e3e46;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-social:hover {
+            border-color: #00e676;
+            background-color: rgba(0, 230, 118, 0.05);
+            color: #00e676;
+        }
+
+        .footer-bottom {
+            max-width: 1000px;
+            margin: 30px auto 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid #29292e;
+            text-align: center;
+            font-size: 13px;
+            color: #666666;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <div class="sidebar" id="sidebarMenu">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">NAVIGASI</div>
+            <div class="close-btn" onclick="toggleSidebar()">&times;</div>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html">🏠 Beranda</a></li>
+            <li><a href="katalog.html">🎮 Semua Game</a></li>
+            <li><a href="lacak-pesanan.html">🔍 Lacak Pesanan</a></li>
+        </ul>
+    </div>
+
+    <nav>
+        <div class="nav-left">
+            <div class="menu-toggle" onclick="toggleSidebar()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="logo" onclick="window.location.href='index.html'">samantha.store</div>
+        </div>
+        <div style="font-size: 14px; color: #b3b3b3;">Halaman Pembayaran</div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <p class="invoice-title">Nomor Invoice</p>
+            <p class="invoice-id" id="inv-id">INV-LOADING...</p>
+
+            <div class="timer-box">
+                Batas Pembayaran: <span id="countdown">09:59</span>
+            </div>
+
+            <p style="font-size: 14px; margin-bottom: 5px;">Metode Pembayaran: <strong id="pay-method">Metode</strong></p>
+            <p class="text-muted" style="font-size: 12px;">Silakan bayar menggunakan pilihan e-wallet atau bank Anda.</p>
+
+            <div class="qr-container">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=SimulasiQRISTopUpGame" alt="QRIS Code">
+            </div>
+
+            <div class="price-box">
+                <span>Total Tagihan:</span>
+                <div id="total-tagihan">Rp 0</div> 
+            </div>
+            <p class="text-muted" style="font-size: 11px; text-align: right; margin-top: -15px; padding-right: 5px;">*Sudah termasuk biaya penanganan</p>
+        </div>
+
+        <div class="card" style="text-align: left;">
+            <h3 style="font-size: 16px; margin-bottom: 10px; border-bottom: 1px solid #29292e; padding-bottom: 10px;">Detail Pesanan</h3>
+            
+            <table class="detail-table">
+                <tr>
+                    <td class="text-muted">Game</td>
+                    <td id="det-game">Loading...</td>
+                </tr>
+                <tr>
+                    <td class="text-muted">Item / Nominal</td>
+                    <td id="det-nominal">-</td>
+                </tr>
+                <tr>
+                    <td class="text-muted">ID Akun</td>
+                    <td id="det-account">-</td>
+                </tr>
+                <tr>
+                    <td class="text-muted">No. WhatsApp</td>
+                    <td id="det-wa">-</td>
+                </tr>
+                <tr>
+                    <td class="text-muted">Status Pesanan</td>
+                    <td style="color: #ffb300;">Menunggu Pembayaran</td>
+                </tr>
+            </table>
+        </div>
+
+        <button class="btn btn-success" onclick="cekStatus()">Cek Status Pembayaran</button>
+        <a href="index.html" class="btn btn-outline">Kembali ke Beranda</a>
+    </div>
+
+    <footer id="kontak-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="brand-name">samantha.store</div>
+                <p>Platform terpercaya untuk top up voucher dan mata uang game favoritmu. Nikmati harga termurah, pelayanan instan otomatis 24 jam, dan transaksi yang 100% aman dan legal.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Peta Situs</h3>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="katalog.html">Semua Game</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>Top Up Lainnya</h3>
+                <ul>
+                    <li><a href="formulir.html?game=mlbb">Mobile Legends</a></li>
+                    <li><a href="formulir.html?game=ff">Free Fire</a></li>
+                    <li><a href="formulir.html?game=pubg">PUBG Mobile</a></li>
+                    <li><a href="formulir.html?game=hok">Honor of Kings</a></li>
+                    <li><a href="formulir.html?game=genshin">Genshin Impact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-social">
+                <h3>Ikuti Kami</h3>
+                <div class="social-buttons">
+                    <a href="https://instagram.com" target="_blank" class="btn-social">
+                        <span>📸</span> Instagram
+                    </a>
+                    <a href="https://tiktok.com" target="_blank" class="btn-social">
+                        <span>🎵</span> TikTok
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2026 samantha.store. All Rights Reserved.
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script>
+        // --- 1. SCRIPT MENANGKAP DATA DARI PARAMETER URL ---
+        const urlParams = new URLSearchParams(window.location.search);
+        const gameTitle = urlParams.get('game');
+        const userId = urlParams.get('userid');
+        const zoneId = urlParams.get('zoneid');
+        const nominal = urlParams.get('nominal');
+        const price = urlParams.get('price');
+        const method = urlParams.get('method');
+        const wa = urlParams.get('wa');
+
+        // Mengisi data secara dinamis ke element HTML
+        if (userId) {
+            document.getElementById('det-game').innerText = gameTitle ? gameTitle : "Game";
+            document.getElementById('det-account').innerText = zoneId ? `${userId} (${zoneId})` : userId;
+            document.getElementById('det-nominal').innerText = nominal;
+            document.getElementById('det-wa').innerText = wa;
+            document.getElementById('pay-method').innerText = method;
+            document.getElementById('total-tagihan').innerText = price;
+            
+            // Membuat acak nomor invoice
+            const randomInvoice = 'INV-' + Math.floor(Math.random() * 9000000 + 1000000);
+            document.getElementById('inv-id').innerText = randomInvoice;
+        }
+
+        // --- 2. LOGIC BUKA/TUTUP SIDEBAR ---
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebarMenu');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        // --- 3. COUNTDOWN TIMER ---
+        let currentTime = 10 * 60; // 10 menit
+        function startCountdown() {
+            let countdownElement = document.getElementById('countdown');
+            let timer = setInterval(function() {
+                let minutes = Math.floor(currentTime / 60);
+                let seconds = currentTime % 60;
+                minutes = minutes < 10 ? '0' + minutes : minutes;
+                seconds = seconds < 10 ? '0' + seconds : seconds;
+                countdownElement.innerHTML = minutes + ':' + seconds;
+                currentTime--;
+                if (currentTime < 0) {
+                    clearInterval(timer);
+                    countdownElement.innerHTML = "EXPIRED";
+                    showToast("Waktu pembayaran telah habis!", true);
+                }
+            }, 1000);
+        }
+        window.onload = startCountdown;
+
+        // --- 4. FUNGSI FLOATING NOTIFICATION (TOAST) ---
+        function showToast(message, isWarning = false) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.classList.add('toast');
+            
+            if (isWarning) {
+                toast.style.borderLeftColor = '#ff3d00';
+            }
+
+            toast.innerHTML = `
+                <span style="font-size: 20px;">${isWarning ? '⚠️' : '🔄'}</span>
+                <div style="line-height: 1.4;">${message}</div>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 50);
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 4000);
+        }
+
+        // --- 5. CEK STATUS DENGAN FLOATING TOAST ---
+        function cekStatus() {
+            showToast(`Mengecek pembayaran ID: <b>${userId || 'Guest'}</b>.<br><span style="color: #b3b3b3; font-size:12px;">Status: Pembayaran belum terdeteksi di sistem.</span>`);
+        }
+    </script>
+</body>
+</html>
