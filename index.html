@@ -13,22 +13,23 @@
         }
 
         body {
-            background-color: #121214;
-            color: #ffffff;
+            background-color: #f4f6f9; 
+            color: #333333; 
             padding-bottom: 0;
             overflow-x: hidden;
         }
 
         nav {
-            background-color: #1a1a1e;
+            background-color: #ffffff; 
             padding: 15px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid #29292e;
+            border-bottom: 1px solid #ced4da; 
             position: sticky;
             top: 0;
             z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.06);
         }
 
         .nav-left {
@@ -37,7 +38,6 @@
             gap: 15px;
         }
 
-        /* Tiga Garis (Hamburger Menu) */
         .menu-toggle {
             display: flex;
             flex-direction: column;
@@ -52,41 +52,41 @@
             display: block;
             height: 2px;
             width: 100%;
-            background-color: #ffffff;
+            background-color: #333333; 
             border-radius: 2px;
             transition: all 0.3s ease;
         }
 
         .menu-toggle:hover span {
-            background-color: #00e676;
+            background-color: #1e70ff; 
         }
 
         nav .logo {
             font-size: 24px;
             font-weight: bold;
-            color: #00e676;
+            color: #1e70ff; 
             cursor: pointer;
         }
 
-        /* Sidebar / Drawer Navigation */
         .sidebar {
             position: fixed;
             top: 0;
-            left: -280px; /* Sembunyi di luar layar kiri */
+            left: -280px;
             width: 280px;
             height: 100vh;
-            background-color: #1a1a1e;
-            border-right: 2px solid #29292e;
+            background-color: #ffffff; 
+            border-right: 1px solid #ced4da;
             z-index: 105;
             padding: 30px 20px;
             transition: left 0.4s cubic-bezier(0.25, 1, 0.5, 1);
             display: flex;
             flex-direction: column;
             gap: 25px;
+            box-shadow: 4px 0 12px rgba(0,0,0,0.05);
         }
 
         .sidebar.active {
-            left: 0; /* Muncul ketika aktif */
+            left: 0;
         }
 
         .sidebar-header {
@@ -99,13 +99,13 @@
         .sidebar-brand {
             font-size: 20px;
             font-weight: bold;
-            color: #00e676;
+            color: #1e70ff; 
         }
 
         .close-btn {
             font-size: 24px;
             cursor: pointer;
-            color: #b3b3b3;
+            color: #6c757d;
             transition: color 0.2s;
         }
 
@@ -122,32 +122,31 @@
 
         .sidebar-menu li a {
             display: block;
-            color: #ffffff;
+            color: #333333; 
             text-decoration: none;
             font-size: 16px;
             font-weight: 600;
             padding: 12px 15px;
             border-radius: 8px;
-            background-color: #25252b;
-            border: 1px solid #3e3e46;
+            background-color: #f8f9fa; 
+            border: 1px solid #dee2e6;
             transition: all 0.2s ease;
         }
 
         .sidebar-menu li a:hover {
-            background-color: rgba(0, 230, 118, 0.08);
-            border-color: #00e676;
-            color: #00e676;
+            background-color: rgba(30, 112, 255, 0.08); 
+            border-color: #1e70ff; 
+            color: #1e70ff; 
             padding-left: 20px;
         }
 
-        /* Overlay Background saat Menu Terbuka */
         .sidebar-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
             height: 100vh;
-            background-color: rgba(0, 0, 0, 0.6);
+            background-color: rgba(0, 0, 0, 0.4); 
             backdrop-filter: blur(3px);
             z-index: 104;
             display: none;
@@ -157,7 +156,7 @@
             display: block;
         }
 
-        /* ================= BANNER BESAR & PROPORSIONAL ================= */
+        /* Banner Container */
         .banner-wrapper-layout {
             max-width: 1200px;
             margin: 25px auto 40px auto;
@@ -168,12 +167,11 @@
         .banner-container {
             position: relative;
             width: 100%;
-            height: 70vh;
-            min-height: 350px;
+            aspect-ratio: 364 / 160; 
             overflow: hidden;
             border-radius: 20px;
-            border: 1px solid #29292e;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #dee2e6;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); 
         }
 
         .slider-wrapper {
@@ -187,7 +185,7 @@
             min-width: 100%;
             height: 100%;
             position: relative;
-            background-size: cover;
+            background-size: 100% 100%; 
             background-position: center center;
             background-repeat: no-repeat;
             display: flex;
@@ -195,6 +193,7 @@
             justify-content: center;
         }
 
+        /* Flash Sale Area */
         .flash-sale-wrapper {
             max-width: 1000px;
             margin: 0 auto 35px auto;
@@ -220,18 +219,18 @@
             font-size: 22px;
             font-weight: 900;
             letter-spacing: 1.5px;
-            color: #ffffff;
+            color: #222222; 
         }
         
         .flash-title span.lightning {
-            color: #ffea00;
+            color: #ffaa00; 
             animation: pulse-glow 1s infinite alternate;
             display: inline-block;
         }
 
         .flash-subtitle {
             font-size: 14px;
-            color: #00e676;
+            color: #1e70ff; 
             font-weight: 700;
         }
 
@@ -239,17 +238,18 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            background-color: #1a1a1e;
+            background-color: #ffffff; 
             padding: 6px 14px;
             border-radius: 30px;
             font-size: 13px;
             font-weight: 600;
-            border: 1px solid #29292e;
+            border: 1px solid #ced4da;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
         }
 
         .timer-box {
-            background-color: #00e676;
-            color: #121214;
+            background-color: #1e70ff; 
+            color: #ffffff; 
             padding: 2px 6px;
             border-radius: 4px;
             font-family: monospace;
@@ -263,8 +263,8 @@
         }
 
         .flash-prod-card {
-            background-color: #1a1a1e;
-            border: 1px solid #29292e;
+            background-color: #ffffff; 
+            border: 1px solid #dee2e6;
             border-radius: 14px;
             padding: 16px;
             position: relative;
@@ -272,13 +272,13 @@
             flex-direction: column;
             justify-content: space-between;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
         }
 
         .flash-prod-card:hover {
             transform: translateY(-4px);
-            border-color: #00e676;
-            box-shadow: 0 6px 18px rgba(0, 230, 118, 0.15);
+            border-color: #1e70ff; 
+            box-shadow: 0 6px 18px rgba(30, 112, 255, 0.15); 
         }
 
         .card-flex-content {
@@ -290,14 +290,14 @@
         .promo-icon-box {
             width: 50px;
             height: 50px;
-            background-color: #25252b;
+            background-color: #f8f9fa;
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
             font-size: 26px;
-            border: 1px solid #3e3e46;
+            border: 1px solid #dee2e6;
         }
 
         .promo-text-box {
@@ -305,8 +305,8 @@
         }
 
         .discount-tag {
-            background-color: rgba(0, 230, 118, 0.1);
-            color: #00e676;
+            background-color: rgba(30, 112, 255, 0.1); 
+            color: #1e70ff; 
             font-size: 11px;
             font-weight: bold;
             padding: 2px 6px;
@@ -318,13 +318,13 @@
         .flash-card-title {
             font-size: 14px;
             font-weight: bold;
-            color: #ffffff;
+            color: #222222; 
             line-height: 1.3;
         }
 
         .flash-card-sub {
             font-size: 11px;
-            color: #85858b;
+            color: #6c757d; 
             margin-top: 3px;
         }
 
@@ -337,20 +337,20 @@
 
         .price-original {
             font-size: 11px;
-            color: #62626a;
+            color: #adb5bd;
             text-decoration: line-through;
         }
 
         .price-promo {
             font-size: 18px;
             font-weight: 800;
-            color: #00e676;
+            color: #00c853; 
         }
 
         .btn-flash-buy {
             width: 100%;
-            background: linear-gradient(90deg, #00e676 100%);
-            color: #121214;
+            background: linear-gradient(90deg, #1e70ff 0%, #0056b3 100%); 
+            color: #ffffff; 
             border: none;
             padding: 9px;
             border-radius: 8px;
@@ -368,8 +368,8 @@
         }
 
         @keyframes pulse-glow {
-            0% { text-shadow: 0 0 5px #ffea00; }
-            100% { text-shadow: 0 0 15px #ffea00; }
+            0% { text-shadow: 0 0 3px rgba(255,170,0,0.5); }
+            100% { text-shadow: 0 0 10px rgba(255,170,0,0.8); }
         }
 
         .game-selector {
@@ -386,19 +386,20 @@
         }
 
         .game-card {
-            background-color: #1a1a1e;
+            background-color: #ffffff; 
             border-radius: 12px;
             padding: 15px;
             text-align: center;
             cursor: pointer;
             transition: all 0.2s ease;
-            border: 1px solid #29292e;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
         }
 
         .game-card:hover {
             transform: translateY(-5px);
-            border-color: #00e676;
-            background-color: rgba(0, 230, 118, 0.02);
+            border-color: #1e70ff; 
+            background-color: rgba(30, 112, 255, 0.02); 
         }
 
         .game-card img {
@@ -412,11 +413,12 @@
         .game-card p {
             font-size: 14px;
             font-weight: bold;
+            color: #333333; 
         }
 
         footer {
-            background-color: #1a1a1e;
-            border-top: 2px solid #29292e;
+            background-color: #ffffff; 
+            border-top: 1px solid #ced4da;
             padding: 40px 20px 20px 20px;
             margin-top: 50px;
         }
@@ -432,19 +434,19 @@
         .footer-brand .brand-name {
             font-size: 22px;
             font-weight: bold;
-            color: #00e676;
+            color: #1e70ff; 
             margin-bottom: 12px;
         }
 
         .footer-brand p {
             font-size: 14px;
-            color: #b3b3b3;
+            color: #6c757d; 
             line-height: 1.6;
         }
 
         .footer-links h3 {
             font-size: 16px;
-            color: #ffffff;
+            color: #222222; 
             margin-bottom: 15px;
             position: relative;
             padding-bottom: 8px;
@@ -457,7 +459,7 @@
             left: 0;
             width: 35px;
             height: 2px;
-            background-color: #00e676;
+            background-color: #1e70ff; 
         }
 
         .footer-links ul {
@@ -469,14 +471,14 @@
         }
 
         .footer-links ul li a {
-            color: #b3b3b3;
+            color: #555555; 
             text-decoration: none;
             font-size: 14px;
             transition: color 0.2s;
         }
 
         .footer-links ul li a:hover {
-            color: #00e676;
+            color: #1e70ff; 
         }
 
         .footer-social .social-buttons {
@@ -495,35 +497,33 @@
             text-decoration: none;
             font-size: 14px;
             font-weight: bold;
-            color: #ffffff;
-            background-color: #25252b;
-            border: 1px solid #3e3e46;
+            color: #444444; 
+            background-color: #f8f9fa; 
+            border: 1px solid #dee2e6;
             transition: all 0.2s;
         }
 
         .btn-social:hover {
-            border-color: #00e676;
-            background-color: rgba(0, 230, 118, 0.05);
-            color: #00e676;
+            border-color: #1e70ff; 
+            background-color: rgba(30, 112, 255, 0.05); 
+            color: #1e70ff; 
         }
 
         .footer-bottom {
             max-width: 1000px;
             margin: 30px auto 0 auto;
             padding-top: 20px;
-            border-top: 1px solid #29292e;
+            border-top: 1px solid #dee2e6;
             text-align: center;
             font-size: 13px;
-            color: #62626a;
+            color: #adb5bd;
         }
     </style>
 </head>
 <body>
 
-    <!-- Overlay Background -->
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
-    <!-- Sidebar Navigation -->
     <div class="sidebar" id="sidebarMenu">
         <div class="sidebar-header">
             <div class="sidebar-brand">NAVIGASI</div>
@@ -536,7 +536,6 @@
         </ul>
     </div>
 
-    <!-- Top Navbar -->
     <nav>
         <div class="nav-left">
             <div class="menu-toggle" onclick="toggleSidebar()">
@@ -547,22 +546,20 @@
             <div class="logo" onclick="window.location.reload();">samantha.store</div>
         </div>
         <div>
-            <span style="color: #b3b3b3; font-size: 14px; cursor: pointer;" onclick="document.getElementById('kontak-footer').scrollIntoView({behavior: 'smooth'});">Hubungi Kami</span>
+            <span style="color: #6c757d; font-size: 14px; cursor: pointer;" onclick="document.getElementById('kontak-footer').scrollIntoView({behavior: 'smooth'});">Hubungi Kami</span>
         </div>
     </nav>
 
-    <!-- Banner Slide -->
     <div class="banner-wrapper-layout">
         <div class="banner-container">
             <div class="slider-wrapper" id="main-slider">
-                <div class="slide" style="background-image: url('https://sin1.contabostorage.com/20ab04d5e89c402888b2ba814feec970:xc-alk12091as-assets-10x129-empeshop/media/file-1772339010-edm1n112-29-sasonjpg.jpeg?w=2048&q=75');"></div>
-                <div class="slide" style="background-image: url('https://sin1.contabostorage.com/20ab04d5e89c402888b2ba814feec970:xc-alk12091as-assets-10x129-empeshop/media/file-1780292287-d3kavop7-31-banner-starjpg.jpeg?w=2048&q=75');"></div>
-                <div class="slide" style="background-image: url('https://sin1.contabostorage.com/20ab04d5e89c402888b2ba814feec970:xc-alk12091as-assets-10x129-empeshop/media/file-1780292298-bi0vv62e-32-32-banner-zenijpg.jpeg?w=2048&q=75');"></div>
+                <div class="slide" style="background-image: url('welcomesmntha.JPG.jpeg');"></div>
+                <div class="slide" style="background-image: url('smntastore.png.jpeg');"></div>
+                <div class="slide" style="background-image: url('sanrio.JPG.PNG');"></div>
             </div>
         </div>
     </div>
 
-    <!-- Flash Sale -->
     <div class="flash-sale-wrapper">
         <div class="flash-main-header">
             <div class="flash-title-box">
@@ -570,7 +567,7 @@
                 <div class="flash-subtitle">Penawaran Eksklusif Terbatas!</div>
             </div>
             <div class="flash-timer">
-                <span style="color: #b3b3b3;">Sisa waktu</span>
+                <span style="color: #6c757d;">Sisa waktu</span>
                 <span class="timer-box" id="hours">02</span>: 
                 <span class="timer-box" id="minutes">45</span>: 
                 <span class="timer-box" id="seconds">00</span>
@@ -578,7 +575,6 @@
         </div>
 
         <div class="flash-independent-grid">
-            <!-- DIUBAH: Mengarahkan tautan langsung ke order.html -->
             <div class="flash-prod-card">
                 <div class="card-flex-content">
                     <div class="promo-icon-box">💎</div>
@@ -653,9 +649,8 @@
         </div>
     </div>
 
-    <!-- Pilih Game -->
     <div class="game-selector">
-        <h2 style="font-size: 20px; margin-bottom: 15px; border-left: 4px solid #00e676; padding-left: 10px;">Pilih Layanan Game</h2>
+        <h2 style="font-size: 20px; margin-bottom: 15px; border-left: 4px solid #1e70ff; padding-left: 10px; color: #222222;">Pilih Layanan Game</h2>
         <div class="game-grid">
             <div class="game-card" onclick="goToCatalog('mlbb')">
                 <img src="https://i.pinimg.com/736x/82/55/03/8255033248d018b6c5f3d460b2deec16.jpg" alt="MLBB">
@@ -680,7 +675,6 @@
         </div>
     </div>
 
-    <!-- Footer -->
     <footer id="kontak-footer">
         <div class="footer-container">
             <div class="footer-brand">
@@ -699,7 +693,6 @@
             <div class="footer-links">
                 <h3>Top Up Lainnya</h3>
                 <ul>
-                    <!-- DIUBAH: Mengubah link footer ke halaman order.html -->
                     <li><a href="order.html?game=mlbb">Mobile Legends</a></li>
                     <li><a href="order.html?game=ff">Free Fire</a></li>
                     <li><a href="order.html?game=pubg">PUBG Mobile</a></li>
@@ -727,7 +720,6 @@
     </footer>
 
     <script>
-        // Logic Buka/Tutup Sidebar Menu
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebarMenu');
             const overlay = document.getElementById('sidebarOverlay');
@@ -736,7 +728,6 @@
             overlay.classList.toggle('active');
         }
 
-        // Logic Banner Auto-Slide
         let currentSlideIndex = 0;
         const totalSlides = 3;
         setInterval(() => {
@@ -744,12 +735,10 @@
             document.getElementById('main-slider').style.transform = `translateX(-${currentSlideIndex * 100}%)`;
         }, 3500);
 
-        // DIUBAH: Mengubah fungsi agar langsung mengarah ke halaman order.html
         function goToCatalog(gameKey) {
             window.location.href = `order.html?game=${gameKey}`;
         }
 
-        // Countdown Timer Flash Sale
         let totalSeconds = 2 * 60 * 60 + 45 * 60; 
 
         function updateTimer() {
