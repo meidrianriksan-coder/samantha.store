@@ -19,7 +19,6 @@
             overflow-x: hidden;
         }
 
-        /* 6. Solid Drawing: hormati preferensi pengurangan gerak pengguna */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
@@ -29,24 +28,15 @@
         }
 
         /* =========================================================
-           POLA ANIMASI LOADING: SKELETON SCREEN + SHIMMER HALUS
+           LOADING: SKELETON SCREEN + SHIMMER HALUS
            ========================================================= */
         @keyframes shimmerSweep {
-            0% {
-                background-position: -200% 0;
-            }
-            100% {
-                background-position: 200% 0;
-            }
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
         }
 
         .skeleton-box {
-            background: linear-gradient(
-                90deg,
-                #e9ecef 25%,
-                #f8f9fa 50%,
-                #e9ecef 75%
-            );
+            background: linear-gradient(90deg, #e9ecef 25%, #f8f9fa 50%, #e9ecef 75%);
             background-size: 200% 100%;
             animation: shimmerSweep 1.5s ease-in-out infinite;
             border-radius: 8px;
@@ -74,108 +64,44 @@
             margin: 0 auto;
         }
 
-        .skeleton-nav {
-            height: 54px;
-            width: 100%;
-            margin-bottom: 24px;
-            border-radius: 12px;
+        .skeleton-nav { height: 54px; width: 100%; margin-bottom: 24px; border-radius: 12px; }
+        .skeleton-banner { width: 100%; aspect-ratio: 364 / 160; border-radius: 20px; margin-bottom: 32px; }
+        .skeleton-section-title { height: 24px; width: 220px; margin-bottom: 16px; }
+        .skeleton-flash-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; margin-bottom: 36px; }
+        .skeleton-card { background-color: #ffffff; border: 1px solid #e9ecef; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+        .skeleton-card-top { display: flex; gap: 12px; align-items: center; }
+        .skeleton-icon { width: 50px; height: 50px; border-radius: 10px; flex-shrink: 0; }
+        .skeleton-lines { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+        .skeleton-line-sm { height: 12px; width: 60%; }
+        .skeleton-line-md { height: 16px; width: 90%; }
+        .skeleton-btn { height: 34px; width: 100%; border-radius: 8px; margin-top: 6px; }
+        .skeleton-game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; }
+        .skeleton-game-card { background-color: #ffffff; border: 1px solid #e9ecef; border-radius: 12px; padding: 15px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .skeleton-game-img { width: 70px; height: 70px; border-radius: 12px; }
+        .skeleton-game-label { height: 14px; width: 75%; }
+
+        /* =========================================================
+           4. POSE TO POSE: State awal & akhir saat halaman muncul
+           ========================================================= */
+        @keyframes poseEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .skeleton-banner {
-            width: 100%;
-            aspect-ratio: 364 / 160;
-            border-radius: 20px;
-            margin-bottom: 32px;
+        .pose-reveal {
+            opacity: 0;
+            animation: poseEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        .skeleton-section-title {
-            height: 24px;
-            width: 220px;
-            margin-bottom: 16px;
-        }
-
-        .skeleton-flash-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 15px;
-            margin-bottom: 36px;
-        }
-
-        .skeleton-card {
-            background-color: #ffffff;
-            border: 1px solid #e9ecef;
-            border-radius: 14px;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .skeleton-card-top {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-        }
-
-        .skeleton-icon {
-            width: 50px;
-            height: 50px;
-            border-radius: 10px;
-            flex-shrink: 0;
-        }
-
-        .skeleton-lines {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .skeleton-line-sm {
-            height: 12px;
-            width: 60%;
-        }
-
-        .skeleton-line-md {
-            height: 16px;
-            width: 90%;
-        }
-
-        .skeleton-btn {
-            height: 34px;
-            width: 100%;
-            border-radius: 8px;
-            margin-top: 6px;
-        }
-
-        .skeleton-game-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-            gap: 15px;
-        }
-
-        .skeleton-game-card {
-            background-color: #ffffff;
-            border: 1px solid #e9ecef;
-            border-radius: 12px;
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .skeleton-game-img {
-            width: 70px;
-            height: 70px;
-            border-radius: 12px;
-        }
-
-        .skeleton-game-label {
-            height: 14px;
-            width: 75%;
-        }
-
+        /* =========================================================
+           9. TIMING: Durasi terukur (hover 150ms, modal/panel 400ms)
+           ========================================================= */
         nav {
             background-color: #ffffff;
             padding: 15px 20px;
@@ -195,6 +121,72 @@
             gap: 15px;
         }
 
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quick-track-form {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .quick-track-input {
+            padding: 6px 10px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 13px;
+            outline: none;
+            width: 155px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .quick-track-input:focus {
+            border-color: #1e70ff;
+            box-shadow: 0 0 0 3px rgba(30, 112, 255, 0.12);
+        }
+
+        /* =========================================================
+           10. EXAGGERATION: Getaran keras saat input kosong/salah
+           ========================================================= */
+        @keyframes exaggerateShake {
+            0%, 100% { transform: translateX(0); }
+            15% { transform: translateX(-8px) rotate(-1deg); }
+            30% { transform: translateX(8px) rotate(1deg); }
+            45% { transform: translateX(-6px); }
+            60% { transform: translateX(6px); }
+            75% { transform: translateX(-3px); }
+            90% { transform: translateX(3px); }
+        }
+
+        .quick-track-input.is-error {
+            border-color: #ff3d00;
+            background-color: #fff5f5;
+            animation: exaggerateShake 0.42s ease-in-out;
+        }
+
+        .btn-track-mini {
+            background-color: #1e70ff;
+            color: #ffffff;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+
+        .btn-track-mini:hover {
+            background-color: #0d5ae6;
+        }
+
+        .btn-track-mini:active {
+            transform: scaleX(1.06) scaleY(0.9);
+        }
+
         .menu-toggle {
             display: flex;
             flex-direction: column;
@@ -211,7 +203,7 @@
             width: 100%;
             background-color: #333333;
             border-radius: 2px;
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, opacity 0.2s ease;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease;
         }
 
         .menu-toggle:hover span {
@@ -223,14 +215,16 @@
             font-weight: bold;
             color: #1e70ff;
             cursor: pointer;
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         nav .logo:hover {
             transform: scale(1.03);
         }
 
-        /* 4. Slow In & Slow Out pada sidebar */
+        /* =========================================================
+           6. SLOW IN & SLOW OUT: Easing pada panel menu sidebar
+           ========================================================= */
         .sidebar {
             position: fixed;
             top: 0;
@@ -241,7 +235,7 @@
             border-right: 1px solid #ced4da;
             z-index: 105;
             padding: 30px 20px;
-            transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1);
             display: flex;
             flex-direction: column;
             gap: 25px;
@@ -269,7 +263,7 @@
             font-size: 24px;
             cursor: pointer;
             color: #6c757d;
-            transition: color 0.2s ease, transform 0.25s ease;
+            transition: color 0.15s ease, transform 0.2s ease;
         }
 
         .close-btn:hover {
@@ -284,11 +278,13 @@
             gap: 15px;
         }
 
-        /* 3. Follow Through & Overlapping (Stagger) saat sidebar terbuka */
+        /* =========================================================
+           5. FOLLOW THROUGH & OVERLAPPING: Stagger item menu
+           ========================================================= */
         .sidebar-menu li {
             opacity: 0;
-            transform: translateX(-16px);
-            transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateX(-18px);
+            transition: opacity 0.3s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .sidebar.active .sidebar-menu li {
@@ -297,8 +293,8 @@
         }
 
         .sidebar.active .sidebar-menu li:nth-child(1) { transition-delay: 0.08s; }
-        .sidebar.active .sidebar-menu li:nth-child(2) { transition-delay: 0.15s; }
-        .sidebar.active .sidebar-menu li:nth-child(3) { transition-delay: 0.22s; }
+        .sidebar.active .sidebar-menu li:nth-child(2) { transition-delay: 0.16s; }
+        .sidebar.active .sidebar-menu li:nth-child(3) { transition-delay: 0.24s; }
 
         .sidebar-menu li a {
             display: block;
@@ -310,7 +306,7 @@
             border-radius: 8px;
             background-color: #f8f9fa;
             border: 1px solid #dee2e6;
-            transition: all 0.2s ease;
+            transition: all 0.15s ease;
         }
 
         .sidebar-menu li a:hover {
@@ -320,6 +316,9 @@
             padding-left: 20px;
         }
 
+        /* =========================================================
+           3. STAGING: Latar diredupkan saat sidebar/panel aktif
+           ========================================================= */
         @keyframes fadeOverlay {
             from { opacity: 0; }
             to { opacity: 1; }
@@ -331,7 +330,7 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background-color: rgba(0, 0, 0, 0.4);
+            background-color: rgba(15, 23, 42, 0.52);
             backdrop-filter: blur(3px);
             z-index: 104;
             display: none;
@@ -441,7 +440,7 @@
             font-family: monospace;
             font-weight: bold;
             display: inline-block;
-            transition: transform 0.2s ease, background-color 0.2s ease;
+            transition: transform 0.15s ease, background-color 0.15s ease;
         }
 
         .timer-box.tick {
@@ -455,7 +454,9 @@
             gap: 15px;
         }
 
-        /* 6. Solid Drawing: bayangan ikut membesar & melunak konsisten saat terangkat */
+        /* =========================================================
+           11. SOLID DRAWING: Bayangan & perspektif konsisten saat terangkat
+           ========================================================= */
         .flash-prod-card {
             background-color: #ffffff;
             border: 1px solid #dee2e6;
@@ -465,22 +466,37 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-                        border-color 0.25s ease,
-                        box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.15s ease,
+                        box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
             box-shadow: 0 4px 12px rgba(0,0,0,0.04);
         }
 
         .flash-prod-card:hover {
             transform: translateY(-6px);
             border-color: #1e70ff;
-            box-shadow: 0 14px 28px rgba(30, 112, 255, 0.16), 0 4px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 16px 30px rgba(30, 112, 255, 0.18), 0 6px 12px rgba(0,0,0,0.06);
         }
+
+        /* 5. Follow through stagger pada kartu Flash Sale */
+        .flash-prod-card:nth-child(1) { animation-delay: 0.05s; }
+        .flash-prod-card:nth-child(2) { animation-delay: 0.12s; }
+        .flash-prod-card:nth-child(3) { animation-delay: 0.19s; }
+        .flash-prod-card:nth-child(4) { animation-delay: 0.26s; }
 
         .card-flex-content {
             display: flex;
             gap: 12px;
             align-items: flex-start;
+        }
+
+        /* =========================================================
+           7. ARC: Gerakan alami mengikuti lintasan melengkung
+           ========================================================= */
+        @keyframes arcFloat {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(4px, -7px) rotate(10deg); }
+            100% { transform: translate(0, -3px) rotate(-6deg); }
         }
 
         .promo-icon-box {
@@ -494,11 +510,11 @@
             flex-shrink: 0;
             font-size: 26px;
             border: 1px solid #dee2e6;
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: transform 0.25s ease;
         }
 
         .flash-prod-card:hover .promo-icon-box {
-            transform: scale(1.08) rotate(-4deg);
+            animation: arcFloat 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
 
         .promo-text-box {
@@ -548,16 +564,9 @@
             color: #00c853;
         }
 
-        /* 1. Squash & Stretch + 5. Secondary Action pada tombol beli */
-        @keyframes secondaryRipple {
-            0% {
-                box-shadow: 0 0 0 0 rgba(30, 112, 255, 0.45);
-            }
-            100% {
-                box-shadow: 0 0 0 12px rgba(30, 112, 255, 0);
-            }
-        }
-
+        /* =========================================================
+           1. SQUASH & STRETCH + 8. SECONDARY ACTION (Konfeti kecil)
+           ========================================================= */
         .btn-flash-buy {
             position: relative;
             width: 100%;
@@ -569,10 +578,11 @@
             font-size: 13px;
             font-weight: bold;
             cursor: pointer;
-            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease, box-shadow 0.25s ease;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease, box-shadow 0.15s ease;
             text-align: center;
             text-decoration: none;
             display: block;
+            overflow: visible;
         }
 
         .btn-flash-buy:hover {
@@ -581,15 +591,32 @@
             box-shadow: 0 6px 14px rgba(30, 112, 255, 0.28);
         }
 
-        /* Squash & stretch saat ditekan */
+        /* Squash & stretch saat tombol ditekan */
         .btn-flash-buy:active {
-            transform: scaleX(1.04) scaleY(0.9);
+            transform: scaleX(1.06) scaleY(0.86);
             transition-duration: 0.08s;
         }
 
-        /* Secondary action saat diklik */
-        .btn-flash-buy.is-clicked {
-            animation: secondaryRipple 0.55s ease-out;
+        /* 8. Secondary action: partikel konfeti kecil meletup saat klik */
+        @keyframes confettiBurst {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0.4) rotate(240deg);
+            }
+        }
+
+        .confetti-dot {
+            position: fixed;
+            width: 7px;
+            height: 7px;
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 999;
+            animation: confettiBurst 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         @keyframes pulse-glow {
@@ -610,14 +637,16 @@
             margin-top: 15px;
         }
 
-        /* 2. Anticipation: sedikit turun/mundur dulu sebelum terangkat saat di-hover */
+        /* =========================================================
+           2. ANTICIPATION: Mundur/turun sedikit sebelum terangkat
+           ========================================================= */
         @keyframes anticipateLift {
             0% {
                 transform: translateY(0) scale(1);
                 box-shadow: 0 4px 10px rgba(0,0,0,0.02);
             }
             28% {
-                transform: translateY(3px) scale(0.98);
+                transform: translateY(3px) scale(0.97);
                 box-shadow: 0 2px 5px rgba(0,0,0,0.03);
             }
             100% {
@@ -632,13 +661,13 @@
             padding: 15px;
             text-align: center;
             cursor: pointer;
-            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.25s ease, box-shadow 0.25s ease;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
             border: 1px solid #dee2e6;
             box-shadow: 0 4px 10px rgba(0,0,0,0.02);
         }
 
         .game-card:hover {
-            animation: anticipateLift 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: anticipateLift 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
             border-color: #1e70ff;
             background-color: rgba(30, 112, 255, 0.02);
         }
@@ -649,7 +678,7 @@
             border-radius: 12px;
             object-fit: cover;
             margin-bottom: 10px;
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         .game-card:hover img {
@@ -660,6 +689,47 @@
             font-size: 14px;
             font-weight: bold;
             color: #333333;
+        }
+
+        /* =========================================================
+           12. APPEAL: Maskot mini melambai ramah sesuai karakter toko
+           ========================================================= */
+        @keyframes mascotWave {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            25% { transform: rotate(-12deg) translateY(-3px); }
+            50% { transform: rotate(12deg) translateY(-5px); }
+            75% { transform: rotate(-8deg) translateY(-2px); }
+        }
+
+        .store-mascot {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 50px;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 20px rgba(30, 112, 255, 0.15);
+            z-index: 95;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e70ff;
+            transition: transform 0.2s ease;
+        }
+
+        .store-mascot:hover {
+            transform: translateY(-3px);
+        }
+
+        .mascot-hand {
+            display: inline-block;
+            font-size: 18px;
+            transform-origin: 70% 70%;
+            animation: mascotWave 2.2s ease-in-out infinite;
         }
 
         footer {
@@ -720,7 +790,7 @@
             color: #555555;
             text-decoration: none;
             font-size: 14px;
-            transition: color 0.2s ease, transform 0.2s ease;
+            transition: color 0.15s ease, transform 0.15s ease;
             display: inline-block;
         }
 
@@ -748,7 +818,7 @@
             color: #444444;
             background-color: #f8f9fa;
             border: 1px solid #dee2e6;
-            transition: all 0.22s ease;
+            transition: all 0.15s ease;
         }
 
         .btn-social:hover {
@@ -771,12 +841,11 @@
 </head>
 <body>
 
-    <!-- Skeleton Screen dengan efek shimmer halus -->
+    <!-- Skeleton Screen Loading -->
     <div class="skeleton-overlay" id="skeletonScreen" aria-hidden="true">
         <div class="skeleton-inner">
             <div class="skeleton-box skeleton-nav"></div>
             <div class="skeleton-box skeleton-banner"></div>
-
             <div class="skeleton-box skeleton-section-title"></div>
             <div class="skeleton-flash-grid">
                 <div class="skeleton-card">
@@ -824,35 +893,13 @@
                     <div class="skeleton-box skeleton-btn"></div>
                 </div>
             </div>
-
-            <div class="skeleton-box skeleton-section-title"></div>
-            <div class="skeleton-game-grid">
-                <div class="skeleton-game-card">
-                    <div class="skeleton-box skeleton-game-img"></div>
-                    <div class="skeleton-box skeleton-game-label"></div>
-                </div>
-                <div class="skeleton-game-card">
-                    <div class="skeleton-box skeleton-game-img"></div>
-                    <div class="skeleton-box skeleton-game-label"></div>
-                </div>
-                <div class="skeleton-game-card">
-                    <div class="skeleton-box skeleton-game-img"></div>
-                    <div class="skeleton-box skeleton-game-label"></div>
-                </div>
-                <div class="skeleton-game-card">
-                    <div class="skeleton-box skeleton-game-img"></div>
-                    <div class="skeleton-box skeleton-game-label"></div>
-                </div>
-                <div class="skeleton-game-card">
-                    <div class="skeleton-box skeleton-game-img"></div>
-                    <div class="skeleton-box skeleton-game-label"></div>
-                </div>
-            </div>
         </div>
     </div>
 
+    <!-- 3. STAGING: Overlay redup saat sidebar dibuka -->
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
+    <!-- 6. SLOW IN & SLOW OUT + 5. FOLLOW THROUGH & OVERLAPPING -->
     <div class="sidebar" id="sidebarMenu">
         <div class="sidebar-header">
             <div class="sidebar-brand">NAVIGASI</div>
@@ -874,12 +921,17 @@
             </div>
             <div class="logo" onclick="window.location.reload();">samantha.store</div>
         </div>
-        <div>
+        <div class="nav-right">
+            <!-- 10. EXAGGERATION: Input cek pesanan cepat dengan efek getar jika kosong -->
+            <form class="quick-track-form" onsubmit="handleQuickTrack(event)">
+                <input type="text" id="quickTrackInput" class="quick-track-input" placeholder="Cek ID Pesanan...">
+                <button type="submit" class="btn-track-mini">Cek</button>
+            </form>
             <span style="color: #6c757d; font-size: 14px; cursor: pointer;" onclick="document.getElementById('kontak-footer').scrollIntoView({behavior: 'smooth'});">Hubungi Kami</span>
         </div>
     </nav>
 
-    <div class="banner-wrapper-layout">
+    <div class="banner-wrapper-layout pose-reveal">
         <div class="banner-container">
             <div class="slider-wrapper" id="main-slider">
                 <div class="slide" style="background-image: url('welcomesmntha.JPG.jpeg');"></div>
@@ -890,7 +942,7 @@
     </div>
 
     <div class="flash-sale-wrapper">
-        <div class="flash-main-header">
+        <div class="flash-main-header pose-reveal">
             <div class="flash-title-box">
                 <div class="flash-title">F<span class="lightning">⚡</span>ASH SALE</div>
                 <div class="flash-subtitle">Penawaran Eksklusif Terbatas!</div>
@@ -904,7 +956,7 @@
         </div>
 
         <div class="flash-independent-grid">
-            <div class="flash-prod-card">
+            <div class="flash-prod-card pose-reveal">
                 <div class="card-flex-content">
                     <div class="promo-icon-box">💎</div>
                     <div class="promo-text-box">
@@ -922,7 +974,7 @@
                 </div>
             </div>
 
-            <div class="flash-prod-card">
+            <div class="flash-prod-card pose-reveal">
                 <div class="card-flex-content">
                     <div class="promo-icon-box">💎</div>
                     <div class="promo-text-box">
@@ -940,7 +992,7 @@
                 </div>
             </div>
 
-            <div class="flash-prod-card">
+            <div class="flash-prod-card pose-reveal">
                 <div class="card-flex-content">
                     <div class="promo-icon-box">🎫</div>
                     <div class="promo-text-box">
@@ -958,7 +1010,7 @@
                 </div>
             </div>
 
-            <div class="flash-prod-card">
+            <div class="flash-prod-card pose-reveal">
                 <div class="card-flex-content">
                     <div class="promo-icon-box">🎫</div>
                     <div class="promo-text-box">
@@ -978,7 +1030,7 @@
         </div>
     </div>
 
-    <div class="game-selector">
+    <div class="game-selector pose-reveal">
         <h2 style="font-size: 20px; margin-bottom: 15px; border-left: 4px solid #1e70ff; padding-left: 10px; color: #222222;">Pilih Layanan Game</h2>
         <div class="game-grid">
             <div class="game-card" onclick="goToCatalog('mlbb')">
@@ -1002,6 +1054,12 @@
                 <p>Genshin Impact</p>
             </div>
         </div>
+    </div>
+
+    <!-- 12. APPEAL: Maskot mini melambai ramah -->
+    <div class="store-mascot" onclick="document.getElementById('kontak-footer').scrollIntoView({behavior: 'smooth'});" title="Butuh bantuan top up?">
+        <span class="mascot-hand">👋</span>
+        <span>Halo Gamers!</span>
     </div>
 
     <footer id="kontak-footer">
@@ -1049,21 +1107,59 @@
     </footer>
 
     <script>
-        // Menyembunyikan skeleton screen setelah halaman selesai dimuat
+        // Hilangkan Skeleton Screen setelah halaman siap
         window.addEventListener('load', () => {
             const skeleton = document.getElementById('skeletonScreen');
             setTimeout(() => {
                 skeleton.classList.add('is-hidden');
-            }, 600);
+            }, 500);
         });
 
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebarMenu');
             const overlay = document.getElementById('sidebarOverlay');
-
             sidebar.classList.toggle('active');
             overlay.classList.toggle('active');
         }
+
+        // 10. EXAGGERATION: Validasi cek pesanan cepat
+        function handleQuickTrack(e) {
+            e.preventDefault();
+            const input = document.getElementById('quickTrackInput');
+            if (!input.value.trim()) {
+                input.classList.remove('is-error');
+                void input.offsetWidth;
+                input.classList.add('is-error');
+                input.placeholder = 'Isi ID dulu ya!';
+                input.focus();
+                return;
+            }
+            window.location.href = `lacak-pesanan.html?id=${encodeURIComponent(input.value.trim())}`;
+        }
+
+        // 8. SECONDARY ACTION: Konfeti kecil saat tombol Beli Sekarang diklik
+        function spawnMiniConfetti(x, y) {
+            const colors = ['#1e70ff', '#ffaa00', '#00c853', '#ff3d00', '#00b0ff'];
+            for (let i = 0; i < 12; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'confetti-dot';
+                dot.style.left = `${x}px`;
+                dot.style.top = `${y}px`;
+                dot.style.backgroundColor = colors[i % colors.length];
+                const angle = (Math.PI * 2 * i) / 12;
+                const dist = 28 + Math.random() * 24;
+                dot.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                dot.style.setProperty('--ty', `${Math.sin(angle) * dist - 14}px`);
+                document.body.appendChild(dot);
+                setTimeout(() => dot.remove(), 680);
+            }
+        }
+
+        document.querySelectorAll('.btn-flash-buy').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                spawnMiniConfetti(e.clientX, e.clientY);
+            });
+        });
 
         let currentSlideIndex = 0;
         const totalSlides = 3;
@@ -1075,15 +1171,6 @@
         function goToCatalog(gameKey) {
             window.location.href = `order.html?game=${gameKey}`;
         }
-
-        // Secondary action ripple singkat saat tombol beli diklik
-        document.querySelectorAll('.btn-flash-buy').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                btn.classList.remove('is-clicked');
-                void btn.offsetWidth;
-                btn.classList.add('is-clicked');
-            });
-        });
 
         let totalSeconds = 2 * 60 * 60 + 45 * 60;
 
