@@ -125,6 +125,25 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .fav-counter-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #fff0f3;
+            color: #e11d48;
+            border: 1px solid #fecdd3;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .fav-counter-badge.bump {
+            transform: scale(1.15);
         }
 
         .quick-track-form {
@@ -478,16 +497,68 @@
             box-shadow: 0 16px 30px rgba(30, 112, 255, 0.18), 0 6px 12px rgba(0,0,0,0.06);
         }
 
-        /* 5. Follow through stagger pada kartu Flash Sale */
         .flash-prod-card:nth-child(1) { animation-delay: 0.05s; }
         .flash-prod-card:nth-child(2) { animation-delay: 0.12s; }
         .flash-prod-card:nth-child(3) { animation-delay: 0.19s; }
         .flash-prod-card:nth-child(4) { animation-delay: 0.26s; }
 
+        /* =========================================================
+           TOMBOL IKON LOVE (FAVORIT) + 1. SQUASH & STRETCH
+           ========================================================= */
+        @keyframes heartPop {
+            0% { transform: scale(1); }
+            30% { transform: scaleX(1.25) scaleY(0.78); }
+            65% { transform: scale(1.22); }
+            100% { transform: scale(1); }
+        }
+
+        .fav-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid #e9ecef;
+            background-color: #ffffff;
+            color: #9ca3af;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+            transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 4;
+        }
+
+        .fav-btn:hover {
+            color: #e11d48;
+            border-color: #fecdd3;
+            background-color: #fff1f2;
+            transform: scale(1.08);
+        }
+
+        .fav-btn:active {
+            transform: scaleX(1.18) scaleY(0.8);
+            transition-duration: 0.08s;
+        }
+
+        .fav-btn.is-favorite {
+            color: #e11d48;
+            border-color: #fda4af;
+            background-color: #ffe4e6;
+        }
+
+        .fav-btn.popping {
+            animation: heartPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
         .card-flex-content {
             display: flex;
             gap: 12px;
             align-items: flex-start;
+            padding-right: 28px;
         }
 
         /* =========================================================
@@ -591,13 +662,11 @@
             box-shadow: 0 6px 14px rgba(30, 112, 255, 0.28);
         }
 
-        /* Squash & stretch saat tombol ditekan */
         .btn-flash-buy:active {
             transform: scaleX(1.06) scaleY(0.86);
             transition-duration: 0.08s;
         }
 
-        /* 8. Secondary action: partikel konfeti kecil meletup saat klik */
         @keyframes confettiBurst {
             0% {
                 opacity: 1;
@@ -656,6 +725,7 @@
         }
 
         .game-card {
+            position: relative;
             background-color: #ffffff;
             border-radius: 12px;
             padding: 15px;
@@ -670,6 +740,14 @@
             animation: anticipateLift 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
             border-color: #1e70ff;
             background-color: rgba(30, 112, 255, 0.02);
+        }
+
+        .game-card .fav-btn {
+            top: 8px;
+            right: 8px;
+            width: 28px;
+            height: 28px;
+            font-size: 14px;
         }
 
         .game-card img {
@@ -922,6 +1000,10 @@
             <div class="logo" onclick="window.location.reload();">samantha.store</div>
         </div>
         <div class="nav-right">
+            <div class="fav-counter-badge" id="favCounterBadge" title="Jumlah item favorit">
+                <span>♥</span>
+                <span id="favCountText">0</span>
+            </div>
             <!-- 10. EXAGGERATION: Input cek pesanan cepat dengan efek getar jika kosong -->
             <form class="quick-track-form" onsubmit="handleQuickTrack(event)">
                 <input type="text" id="quickTrackInput" class="quick-track-input" placeholder="Cek ID Pesanan...">
@@ -957,6 +1039,7 @@
 
         <div class="flash-independent-grid">
             <div class="flash-prod-card pose-reveal">
+                <button type="button" class="fav-btn" data-fav-id="flash-592-dm" aria-label="Tambah ke favorit" title="Favoritkan">♡</button>
                 <div class="card-flex-content">
                     <div class="promo-icon-box">💎</div>
                     <div class="promo-text-box">
@@ -975,6 +1058,7 @@
             </div>
 
             <div class="flash-prod-card pose-reveal">
+                <button type="button" class="fav-btn" data-fav-id="flash-6030-dm" aria-label="Tambah ke favorit" title="Favoritkan">♡</button>
                 <div class="card-flex-content">
                     <div class="promo-icon-box">💎</div>
                     <div class="promo-text-box">
@@ -993,6 +1077,7 @@
             </div>
 
             <div class="flash-prod-card pose-reveal">
+                <button type="button" class="fav-btn" data-fav-id="flash-wdp-5x" aria-label="Tambah ke favorit" title="Favoritkan">♡</button>
                 <div class="card-flex-content">
                     <div class="promo-icon-box">🎫</div>
                     <div class="promo-text-box">
@@ -1011,6 +1096,7 @@
             </div>
 
             <div class="flash-prod-card pose-reveal">
+                <button type="button" class="fav-btn" data-fav-id="flash-wdp-3x" aria-label="Tambah ke favorit" title="Favoritkan">♡</button>
                 <div class="card-flex-content">
                     <div class="promo-icon-box">🎫</div>
                     <div class="promo-text-box">
@@ -1034,22 +1120,27 @@
         <h2 style="font-size: 20px; margin-bottom: 15px; border-left: 4px solid #1e70ff; padding-left: 10px; color: #222222;">Pilih Layanan Game</h2>
         <div class="game-grid">
             <div class="game-card" onclick="goToCatalog('mlbb')">
+                <button type="button" class="fav-btn" data-fav-id="game-mlbb" aria-label="Tambah ke favorit" title="Favoritkan">♡</button>
                 <img src="https://i.pinimg.com/736x/82/55/03/8255033248d018b6c5f3d460b2deec16.jpg" alt="MLBB">
                 <p>Mobile Legends</p>
             </div>
             <div class="game-card" onclick="goToCatalog('ff')">
+                <button type="button" class="fav-btn" data-fav-id="game-ff" aria-label="Tambah ke favorit" title="Favoritkan">♡</button>
                 <img src="https://i.pinimg.com/736x/c3/08/e4/c308e4513ff23582820de6644e2ef72d.jpg" alt="Free Fire">
                 <p>Free Fire</p>
             </div>
             <div class="game-card" onclick="goToCatalog('pubg')">
+                <button type="button" class="fav-btn" data-fav-id="game-pubg" aria-label="Tambah ke favorit" title="Favoritkan">♡</button>
                 <img src="https://i.pinimg.com/1200x/51/6a/74/516a74d6d701c86c007f668d7cf2891a.jpg" alt="PUBG">
                 <p>PUBG Mobile</p>
             </div>
             <div class="game-card" onclick="goToCatalog('hok')">
+                <button type="button" class="fav-btn" data-fav-id="game-hok" aria-label="Tambah ke favorit" title="Favoritkan">♡</button>
                 <img src="https://i.pinimg.com/736x/13/4f/33/134f33dc18ea6527fc4ee7c3cd86aa4e.jpg" alt="HoK">
                 <p>Honor of Kings</p>
             </div>
             <div class="game-card" onclick="goToCatalog('genshin')">
+                <button type="button" class="fav-btn" data-fav-id="game-genshin" aria-label="Tambah ke favorit" title="Favoritkan">♡</button>
                 <img src="https://i.pinimg.com/736x/ab/e0/19/abe019d59a86a88b52a6257ea454269e.jpg" alt="Genshin">
                 <p>Genshin Impact</p>
             </div>
@@ -1114,6 +1205,88 @@
                 skeleton.classList.add('is-hidden');
             }, 500);
         });
+
+        // Logika tombol Love Favorit + localStorage
+        const FAV_STORAGE_KEY = 'samantha_favorites_v1';
+
+        function getFavorites() {
+            try {
+                return JSON.parse(localStorage.getItem(FAV_STORAGE_KEY)) || [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveFavorites(list) {
+            localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(list));
+        }
+
+        function updateFavoriteBadge(animate = false) {
+            const favs = getFavorites();
+            const badge = document.getElementById('favCounterBadge');
+            const countText = document.getElementById('favCountText');
+            countText.textContent = favs.length;
+
+            if (animate) {
+                badge.classList.remove('bump');
+                void badge.offsetWidth;
+                badge.classList.add('bump');
+                setTimeout(() => badge.classList.remove('bump'), 240);
+            }
+        }
+
+        function initFavoriteButtons() {
+            const favs = getFavorites();
+            document.querySelectorAll('.fav-btn').forEach((btn) => {
+                const id = btn.getAttribute('data-fav-id');
+                const active = favs.includes(id);
+                btn.classList.toggle('is-favorite', active);
+                btn.textContent = active ? '♥' : '♡';
+                btn.setAttribute('aria-pressed', String(active));
+
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    let current = getFavorites();
+                    const isNowFav = !current.includes(id);
+
+                    if (isNowFav) {
+                        current.push(id);
+                        spawnHeartBurst(e.clientX, e.clientY);
+                    } else {
+                        current = current.filter((item) => item !== id);
+                    }
+
+                    saveFavorites(current);
+                    btn.classList.toggle('is-favorite', isNowFav);
+                    btn.textContent = isNowFav ? '♥' : '♡';
+                    btn.setAttribute('aria-pressed', String(isNowFav));
+
+                    btn.classList.remove('popping');
+                    void btn.offsetWidth;
+                    btn.classList.add('popping');
+                    updateFavoriteBadge(true);
+                });
+            });
+            updateFavoriteBadge(false);
+        }
+
+        function spawnHeartBurst(x, y) {
+            for (let i = 0; i < 6; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'confetti-dot';
+                dot.style.left = `${x}px`;
+                dot.style.top = `${y}px`;
+                dot.style.backgroundColor = i % 2 === 0 ? '#e11d48' : '#fb7185';
+                const angle = (Math.PI * 2 * i) / 6;
+                const dist = 18 + Math.random() * 14;
+                dot.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                dot.style.setProperty('--ty', `${Math.sin(angle) * dist - 8}px`);
+                document.body.appendChild(dot);
+                setTimeout(() => dot.remove(), 650);
+            }
+        }
+
+        initFavoriteButtons();
 
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebarMenu');
