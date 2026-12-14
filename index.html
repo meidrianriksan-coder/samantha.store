@@ -28,6 +28,154 @@
             }
         }
 
+        /* =========================================================
+           POLA ANIMASI LOADING: SKELETON SCREEN + SHIMMER HALUS
+           ========================================================= */
+        @keyframes shimmerSweep {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        .skeleton-box {
+            background: linear-gradient(
+                90deg,
+                #e9ecef 25%,
+                #f8f9fa 50%,
+                #e9ecef 75%
+            );
+            background-size: 200% 100%;
+            animation: shimmerSweep 1.5s ease-in-out infinite;
+            border-radius: 8px;
+        }
+
+        .skeleton-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: #f4f6f9;
+            z-index: 200;
+            padding: 20px;
+            overflow-y: auto;
+            opacity: 1;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        .skeleton-overlay.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .skeleton-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skeleton-nav {
+            height: 54px;
+            width: 100%;
+            margin-bottom: 24px;
+            border-radius: 12px;
+        }
+
+        .skeleton-banner {
+            width: 100%;
+            aspect-ratio: 364 / 160;
+            border-radius: 20px;
+            margin-bottom: 32px;
+        }
+
+        .skeleton-section-title {
+            height: 24px;
+            width: 220px;
+            margin-bottom: 16px;
+        }
+
+        .skeleton-flash-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 36px;
+        }
+
+        .skeleton-card {
+            background-color: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .skeleton-card-top {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .skeleton-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        .skeleton-lines {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .skeleton-line-sm {
+            height: 12px;
+            width: 60%;
+        }
+
+        .skeleton-line-md {
+            height: 16px;
+            width: 90%;
+        }
+
+        .skeleton-btn {
+            height: 34px;
+            width: 100%;
+            border-radius: 8px;
+            margin-top: 6px;
+        }
+
+        .skeleton-game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px;
+        }
+
+        .skeleton-game-card {
+            background-color: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skeleton-game-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+        }
+
+        .skeleton-game-label {
+            height: 14px;
+            width: 75%;
+        }
+
         nav {
             background-color: #ffffff;
             padding: 15px 20px;
@@ -623,6 +771,86 @@
 </head>
 <body>
 
+    <!-- Skeleton Screen dengan efek shimmer halus -->
+    <div class="skeleton-overlay" id="skeletonScreen" aria-hidden="true">
+        <div class="skeleton-inner">
+            <div class="skeleton-box skeleton-nav"></div>
+            <div class="skeleton-box skeleton-banner"></div>
+
+            <div class="skeleton-box skeleton-section-title"></div>
+            <div class="skeleton-flash-grid">
+                <div class="skeleton-card">
+                    <div class="skeleton-card-top">
+                        <div class="skeleton-box skeleton-icon"></div>
+                        <div class="skeleton-lines">
+                            <div class="skeleton-box skeleton-line-sm"></div>
+                            <div class="skeleton-box skeleton-line-md"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-box skeleton-line-md"></div>
+                    <div class="skeleton-box skeleton-btn"></div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton-card-top">
+                        <div class="skeleton-box skeleton-icon"></div>
+                        <div class="skeleton-lines">
+                            <div class="skeleton-box skeleton-line-sm"></div>
+                            <div class="skeleton-box skeleton-line-md"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-box skeleton-line-md"></div>
+                    <div class="skeleton-box skeleton-btn"></div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton-card-top">
+                        <div class="skeleton-box skeleton-icon"></div>
+                        <div class="skeleton-lines">
+                            <div class="skeleton-box skeleton-line-sm"></div>
+                            <div class="skeleton-box skeleton-line-md"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-box skeleton-line-md"></div>
+                    <div class="skeleton-box skeleton-btn"></div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton-card-top">
+                        <div class="skeleton-box skeleton-icon"></div>
+                        <div class="skeleton-lines">
+                            <div class="skeleton-box skeleton-line-sm"></div>
+                            <div class="skeleton-box skeleton-line-md"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-box skeleton-line-md"></div>
+                    <div class="skeleton-box skeleton-btn"></div>
+                </div>
+            </div>
+
+            <div class="skeleton-box skeleton-section-title"></div>
+            <div class="skeleton-game-grid">
+                <div class="skeleton-game-card">
+                    <div class="skeleton-box skeleton-game-img"></div>
+                    <div class="skeleton-box skeleton-game-label"></div>
+                </div>
+                <div class="skeleton-game-card">
+                    <div class="skeleton-box skeleton-game-img"></div>
+                    <div class="skeleton-box skeleton-game-label"></div>
+                </div>
+                <div class="skeleton-game-card">
+                    <div class="skeleton-box skeleton-game-img"></div>
+                    <div class="skeleton-box skeleton-game-label"></div>
+                </div>
+                <div class="skeleton-game-card">
+                    <div class="skeleton-box skeleton-game-img"></div>
+                    <div class="skeleton-box skeleton-game-label"></div>
+                </div>
+                <div class="skeleton-game-card">
+                    <div class="skeleton-box skeleton-game-img"></div>
+                    <div class="skeleton-box skeleton-game-label"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
     <div class="sidebar" id="sidebarMenu">
@@ -821,6 +1049,14 @@
     </footer>
 
     <script>
+        // Menyembunyikan skeleton screen setelah halaman selesai dimuat
+        window.addEventListener('load', () => {
+            const skeleton = document.getElementById('skeletonScreen');
+            setTimeout(() => {
+                skeleton.classList.add('is-hidden');
+            }, 600);
+        });
+
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebarMenu');
             const overlay = document.getElementById('sidebarOverlay');
